@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HORUS Braslet — Evidencia Scrum · Primera Entrega</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ── TOP PROGRESS BAR ── -->
+<div id="progress-bar-wrap"><div id="progress-bar"></div></div>
+
+<!-- ══════════════════════════════════════════════════════
+     SLIDES
+══════════════════════════════════════════════════════ -->
+<div id="slides">
+
+<!-- ══ SLIDE 1 — PORTADA ══ -->
+<div class="slide active" data-slide="1">
+  <div class="cover-blob" style="width:500px;height:500px;background:var(--blue);top:-120px;right:-100px;"></div>
+  <div class="cover-blob" style="width:320px;height:320px;background:var(--purple);bottom:60px;left:180px;"></div>
+  <div class="slide-num" id="slide-num-badge">01 / 14</div>
+
+  <div style="margin-top:10vh; position:relative;">
+    <div class="overline">Célula Moana · Sprint Review · 2026</div>
+    <h1>HORUS <span class="grad-text">Braslet</span><br>Primera Entrega</h1>
+    <div class="divider"></div>
+    <p style="max-width:520px; margin-top:16px; font-size:15.5px; color:var(--text-dim);">
+      Evidencia formal Scrum — avance técnico, dificultades, decisiones y estado del ecosistema al cierre del ciclo de 5 sprints.
+    </p>
+
+    <div class="grid-4" style="margin-top:36px; max-width:680px;">
+      <div class="card stat"><div class="value">5</div><div class="label">Sprints ejecutados</div></div>
+      <div class="card stat"><div class="value">113</div><div class="label">Tareas gestionadas</div></div>
+      <div class="card stat"><div class="value">5</div><div class="label">Sistemas activos</div></div>
+      <div class="card stat"><div class="value" style="color:var(--purple);">Abr–Jun</div><div class="label">Ventana 2026</div></div>
+    </div>
+
+    <div class="flex flex-wrap gap-2" style="margin-top:28px;">
+      <span class="chip chip-blue">Aplicación móvil</span>
+      <span class="chip chip-purple">Plataforma web</span>
+      <span class="chip chip-peach">Reloj inteligente</span>
+      <span class="chip chip-mint">Asistente IA</span>
+      <span class="chip chip-blue">Página de emergencias</span>
+      <span class="chip chip-orange">Pagos en línea</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SLIDE 2 — PROPÓSITO ══ -->
+<div class="slide" data-slide="2">
+  <div class="slide-num">02 / 14</div>
+  <div class="overline">Razón de ser</div>
+  <h2>¿Qué es HORUS y qué problema resuelve?</h2>
+  <div class="divider"></div>
+
+  <div class="grid-2 mt-6" style="gap:24px; align-items:start;">
+    <div>
+      <div class="exec-quote" style="margin-bottom:20px;">
+        HORUS es un ecosistema de salud digital que convierte un brazalete inteligente en el centro de identidad médica de una persona, accesible en cualquier emergencia, desde cualquier dispositivo.
+      </div>
+      <ul style="display:flex; flex-direction:column; gap:10px;">
+        <li>En emergencias, los segundos importan: hoy el acceso al historial médico es lento, fragmentado o inexistente.</li>
+        <li>Un escaneo NFC/QR del brazalete despliega el perfil completo al personal de auxilio, sin apps, sin login.</li>
+        <li>El reloj Wear OS transmite signos vitales en tiempo real a Firebase, con alertas automáticas.</li>
+        <li>Un asistente IA con contexto médico real orienta al usuario sobre sus condiciones, medicamentos e interacciones.</li>
+      </ul>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:12px;">
+      <div class="card card-blue">
+        <h3 style="color:var(--blue); margin-bottom:7px;">Propuesta de valor central</h3>
+        <p>Identidad médica digital, siempre disponible. El brazalete es el punto de entrada universal al ecosistema HORUS.</p>
+      </div>
+      <div class="card card-purple">
+        <h3 style="color:var(--purple); margin-bottom:7px;">Usuarios objetivo</h3>
+        <p>Personas con condiciones crónicas, adultos mayores, atletas, familias con dependientes. Cualquiera que necesite que su historia clínica viaje con él.</p>
+      </div>
+      <div class="card card-mint">
+        <h3 style="color:#2BAD8F; margin-bottom:7px;">Diferenciador técnico</h3>
+        <p>Integración real NFC + QR + Reloj inteligente + IA conversacional + pagos + lectura de documentos médicos. No es un prototipo conceptual.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SLIDE 3 — ECOSISTEMA ══ -->
+<div class="slide" data-slide="3">
+  <div class="slide-num">03 / 14</div>
+  <div class="overline">Arquitectura de 5 capas</div>
+  <h2>El Ecosistema HORUS</h2>
+  <div class="divider"></div>
+
+  <div class="grid-5 mt-6">
+    <div class="eco-node" style="border-top:3px solid var(--blue);">
+      <div class="eco-status live"></div>
+      <div style="margin:8px 0 10px;">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+      </div>
+      <div class="eco-name">horus-mobile</div>
+      <div class="eco-stack">React Native + Expo<br>NFC · QR · BLE<br>Biometría</div>
+    </div>
+    <div class="eco-node" style="border-top:3px solid var(--purple);">
+      <div class="eco-status live"></div>
+      <div style="margin:8px 0 10px;">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      </div>
+      <div class="eco-name">horus-web</div>
+      <div class="eco-stack">Next.js 16<br>Tienda · Pagos<br>Cloudinary</div>
+    </div>
+    <div class="eco-node" style="border-top:3px solid var(--teal);">
+      <div class="eco-status dev"></div>
+      <div style="margin:8px 0 10px;">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2BAD8F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 0 1 10 10c0 5.52-4.48 10-10 10S2 17.52 2 12"/><path d="M12 6v6l4 2"/></svg>
+      </div>
+      <div class="eco-name">ia-personalizada</div>
+      <div class="eco-stack">GPT-4o-mini<br>Memoria médica<br>Sesiones en caché</div>
+    </div>
+    <div class="eco-node" style="border-top:3px solid var(--amber);">
+      <div class="eco-status dev"></div>
+      <div style="margin:8px 0 10px;">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      </div>
+      <div class="eco-name">horus-watch</div>
+      <div class="eco-stack">Wear OS · Kotlin<br>Pulso cada 3 seg<br>Tile emergencia</div>
+    </div>
+    <div class="eco-node" style="border-top:3px solid var(--red);">
+      <div class="eco-status live"></div>
+      <div style="margin:8px 0 10px;">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      </div>
+      <div class="eco-name">horus-emergency</div>
+      <div class="eco-stack">Next.js 16<br>Push · FCM<br>9 protocolos</div>
+    </div>
+  </div>
+
+  <div class="grid-2" style="gap:14px; margin-top:18px;">
+    <div class="card card-blue">
+      <div class="section-label" style="color:var(--blue);">Infraestructura compartida</div>
+      <div class="flex flex-wrap gap-2">
+        <span class="chip chip-blue">Base de datos única</span>
+        <span class="chip chip-purple">Firebase Firestore</span>
+        <span class="chip chip-purple">Notificaciones push</span>
+        <span class="chip chip-mint">Autenticación JWT</span>
+        <span class="chip chip-mint">Render (backend)</span>
+        <span class="chip chip-blue">Cloudinary (imágenes)</span>
+      </div>
+    </div>
+    <div class="card card-lavender">
+      <div class="section-label">Flujos de datos principales</div>
+      <ul style="display:flex; flex-direction:column; gap:5px;">
+        <li>Reloj envía signos vitales a la nube en tiempo real</li>
+        <li>Escaneo del brazalete notifica al teléfono y al reloj a la vez</li>
+        <li>La IA lee el historial médico antes de responder al usuario</li>
+        <li>Un pago aprobado activa la suscripción de manera automática</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="flex gap-3 items-center" style="margin-top:12px; font-size:12px; color:var(--text-muted);">
+    <span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--teal);margin-right:5px;"></span>Desplegado</span>
+    <span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--amber);margin-right:5px;"></span>En desarrollo activo</span>
+  </div>
+</div>
+
+<!-- ══ SLIDE 4 — PUNTO DE PARTIDA ══ -->
+<div class="slide" data-slide="4">
+  <div class="slide-num">04 / 14</div>
+  <div class="overline">Sprint 0 · Estado inicial</div>
+  <h2>Desde dónde partimos</h2>
+  <div class="divider"></div>
+
+  <div class="ba-grid mt-6">
+    <div>
+      <span class="ba-tag ba-before">Al inicio del proyecto</span>
+      <div class="ba-item">
+        <div class="ba-icon neg"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="var(--red)" stroke-width="2.2" stroke-linecap="round"><line x1="2" y1="2" x2="10" y2="10"/><line x1="10" y1="2" x2="2" y2="10"/></svg></div>
+        <p>Las cinco aplicaciones existían, pero no se comunicaban entre sí. Cada una operaba como una isla independiente.</p>
+      </div>
+      <div class="ba-item">
+        <div class="ba-icon neg"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="var(--red)" stroke-width="2.2" stroke-linecap="round"><line x1="2" y1="2" x2="10" y2="10"/><line x1="10" y1="2" x2="2" y2="10"/></svg></div>
+        <p>No había forma de registrar pagos, activar suscripciones ni rastrear quién escaneaba el brazalete.</p>
+      </div>
+      <div class="ba-item">
+        <div class="ba-icon neg"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="var(--red)" stroke-width="2.2" stroke-linecap="round"><line x1="2" y1="2" x2="10" y2="10"/><line x1="10" y1="2" x2="2" y2="10"/></svg></div>
+        <p>El asistente de IA respondía de manera genérica, sin conocer el historial médico, medicamentos ni condiciones del usuario.</p>
+      </div>
+      <div class="ba-item">
+        <div class="ba-icon neg"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="var(--red)" stroke-width="2.2" stroke-linecap="round"><line x1="2" y1="2" x2="10" y2="10"/><line x1="10" y1="2" x2="2" y2="10"/></svg></div>
+        <p>El reloj solo funcionaba en simulación: no medía signos vitales reales ni los enviaba a ningún lado.</p>
+      </div>
+      <div class="ba-item">
+        <div class="ba-icon neg"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="var(--red)" stroke-width="2.2" stroke-linecap="round"><line x1="2" y1="2" x2="10" y2="10"/><line x1="10" y1="2" x2="2" y2="10"/></svg></div>
+        <p>La página de emergencias mostraba datos del usuario, pero no guiaba al auxiliador con ningún protocolo de acción.</p>
+      </div>
+      <div class="ba-item">
+        <div class="ba-icon neg"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="var(--red)" stroke-width="2.2" stroke-linecap="round"><line x1="2" y1="2" x2="10" y2="10"/><line x1="10" y1="2" x2="2" y2="10"/></svg></div>
+        <p>Los pagos se iniciaban pero no completaban el ciclo: no activaban ningún beneficio ni dejaban registro.</p>
+      </div>
+      <div class="ba-item">
+        <div class="ba-icon neg"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="var(--red)" stroke-width="2.2" stroke-linecap="round"><line x1="2" y1="2" x2="10" y2="10"/><line x1="10" y1="2" x2="2" y2="10"/></svg></div>
+        <p>El equipo no tenía convenciones de trabajo claras: los cambios se mezclaban sin orden ni revisión entre compañeros.</p>
+      </div>
+    </div>
+
+    <div class="ba-divider"><div class="ba-divider-line"></div></div>
+
+    <div>
+      <span class="ba-tag ba-after">Al cierre del Sprint 5</span>
+      <div class="ba-item">
+        <div class="ba-icon pos"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="#2BAD8F" stroke-width="2.2" stroke-linecap="round"><polyline points="2,6 5,9 10,3"/></svg></div>
+        <p>Las cinco aplicaciones comparten información en tiempo real: lo que pasa en el reloj, lo ve el teléfono y la plataforma web.</p>
+      </div>
+      <div class="ba-item">
+        <div class="ba-icon pos"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="#2BAD8F" stroke-width="2.2" stroke-linecap="round"><polyline points="2,6 5,9 10,3"/></svg></div>
+        <p>Cada acción queda registrada: pagos, escaneos, suscripciones y alertas de emergencia tienen trazabilidad completa.</p>
+      </div>
+      <div class="ba-item">
+        <div class="ba-icon pos"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="#2BAD8F" stroke-width="2.2" stroke-linecap="round"><polyline points="2,6 5,9 10,3"/></svg></div>
+        <p>El asistente IA conoce los medicamentos, alergias y signos vitales del usuario antes de responder cualquier consulta.</p>
+      </div>
+      <div class="ba-item">
+        <div class="ba-icon pos"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="#2BAD8F" stroke-width="2.2" stroke-linecap="round"><polyline points="2,6 5,9 10,3"/></svg></div>
+        <p>El reloj mide el ritmo cardíaco real del usuario y lo envía cada 3 segundos a la nube, incluso con la pantalla apagada.</p>
+      </div>
+      <div class="ba-item">
+        <div class="ba-icon pos"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="#2BAD8F" stroke-width="2.2" stroke-linecap="round"><polyline points="2,6 5,9 10,3"/></svg></div>
+        <p>La página de emergencias guía paso a paso al auxiliador con 9 protocolos clínicos, temporizadores y avisos de seguridad.</p>
+      </div>
+      <div class="ba-item">
+        <div class="ba-icon pos"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="#2BAD8F" stroke-width="2.2" stroke-linecap="round"><polyline points="2,6 5,9 10,3"/></svg></div>
+        <p>El primer pago aprobado activa automáticamente la suscripción y envía un correo de confirmación, sin intervención manual.</p>
+      </div>
+      <div class="ba-item">
+        <div class="ba-icon pos"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="#2BAD8F" stroke-width="2.2" stroke-linecap="round"><polyline points="2,6 5,9 10,3"/></svg></div>
+        <p>El equipo trabaja con reglas claras: cada cambio tiene propósito, historial y revisión antes de publicarse en producción.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SLIDE 5 — SCRUM APLICADO ══ -->
+<div class="slide" data-slide="5">
+  <div class="slide-num">05 / 14</div>
+  <div class="overline">Marco de trabajo</div>
+  <h2>Scrum Aplicado al Proyecto HORUS</h2>
+  <div class="divider"></div>
+
+  <div class="grid-2 mt-6" style="gap:20px; align-items:start;">
+    <div style="display:flex; flex-direction:column; gap:12px;">
+      <div class="card card-blue">
+        <h3 style="color:var(--blue); margin-bottom:8px;">Roles definidos</h3>
+        <ul style="display:flex; flex-direction:column; gap:6px;">
+          <li><strong>Product Owner</strong> — priorización del backlog y criterios de aceptación</li>
+          <li><strong>Scrum Master</strong> — facilitación de ceremonias y remoción de impedimentos</li>
+          <li><strong>Development Team</strong> — Célula Moana (fullstack + mobile + watch + IA)</li>
+        </ul>
+      </div>
+      <div class="card card-purple">
+        <h3 style="color:var(--purple); margin-bottom:8px;">Ceremonias ejecutadas</h3>
+        <ul style="display:flex; flex-direction:column; gap:6px;">
+          <li><strong>Sprint Planning</strong> — estimación con Planning Poker por tarea</li>
+          <li><strong>Daily Standup</strong> — sincronización diaria del equipo</li>
+          <li><strong>Sprint Review</strong> — demo de funcionalidades al PO</li>
+          <li><strong>Retrospectiva</strong> — identificación de mejoras y bloqueos</li>
+        </ul>
+      </div>
+      <div class="card card-peach">
+        <h3 style="color:#C07010; margin-bottom:8px;">Estimación</h3>
+        <p>Planning Poker con escala Fibonacci (1, 2, 3, 5, 8, 13). Puntos consensuados por el equipo antes de cada sprint. Velocidad medida por sprint.</p>
+      </div>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:12px;">
+      <div class="card">
+        <h3 style="margin-bottom:10px;">Cadencia de sprints</h3>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;"><span style="font-size:13px;color:var(--text-dim);">Sprint 1</span><span class="chip chip-blue">Abril 2026</span></div>
+          <div style="display:flex; justify-content:space-between; align-items:center;"><span style="font-size:13px;color:var(--text-dim);">Sprint 2</span><span class="chip chip-blue">Abril 2026</span></div>
+          <div style="display:flex; justify-content:space-between; align-items:center;"><span style="font-size:13px;color:var(--text-dim);">Sprint 3</span><span class="chip chip-purple">Mayo 2026</span></div>
+          <div style="display:flex; justify-content:space-between; align-items:center;"><span style="font-size:13px;color:var(--text-dim);">Sprint 4</span><span class="chip chip-purple">Mayo–Jun 2026</span></div>
+          <div style="display:flex; justify-content:space-between; align-items:center;"><span style="font-size:13px;color:var(--text-dim);">Sprint 5</span><span class="chip chip-peach">Junio 2026</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:10px;">Gestión del backlog</h3>
+        <div class="grid-3" style="gap:10px;">
+          <div class="stat"><div class="value">113</div><div class="label">Tareas totales</div></div>
+          <div class="stat"><div class="value" style="color:var(--teal); font-size:24px;">Épicas</div><div class="label">Por componente</div></div>
+          <div class="stat"><div class="value" style="color:var(--purple); font-size:22px;">Sub-tareas</div><div class="label">Granularidad fina</div></div>
+        </div>
+      </div>
+      <div class="card card-mint">
+        <h3 style="color:#2BAD8F; margin-bottom:6px;">Convenciones técnicas del equipo</h3>
+        <p>Cada cambio en el código debe tener una etiqueta de propósito (nueva función, corrección, documentación). Los cambios a producción pasan siempre por revisión de un compañero antes de publicarse.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SLIDE 6 — ORGANIZACIÓN ══ -->
+<div class="slide" data-slide="6">
+  <div class="slide-num">06 / 14</div>
+  <div class="overline">División del ecosistema</div>
+  <h2>Organización del Trabajo por Componente</h2>
+  <div class="divider"></div>
+
+  <div class="grid-2 mt-6" style="gap:20px;">
+    <div style="display:flex; flex-direction:column; gap:8px;">
+      <div class="card" style="padding:18px 20px;">
+        <div class="section-label" style="margin-bottom:14px;">Progreso por sistema</div>
+        <div class="app-row">
+          <div class="app-dot" style="background:var(--blue);"></div>
+          <div class="app-name">App móvil</div>
+          <div class="app-bar"><div class="app-fill" data-fill="80" style="background:var(--blue);"></div></div>
+          <div class="app-pct">80%</div>
+        </div>
+        <div class="app-row">
+          <div class="app-dot" style="background:var(--purple);"></div>
+          <div class="app-name">Plataforma web</div>
+          <div class="app-bar"><div class="app-fill" data-fill="75" style="background:var(--purple);"></div></div>
+          <div class="app-pct">75%</div>
+        </div>
+        <div class="app-row">
+          <div class="app-dot" style="background:var(--teal);"></div>
+          <div class="app-name">Asistente IA</div>
+          <div class="app-bar"><div class="app-fill" data-fill="70" style="background:var(--teal);"></div></div>
+          <div class="app-pct">70%</div>
+        </div>
+        <div class="app-row">
+          <div class="app-dot" style="background:var(--amber);"></div>
+          <div class="app-name">Reloj inteligente</div>
+          <div class="app-bar"><div class="app-fill" data-fill="60" style="background:var(--amber);"></div></div>
+          <div class="app-pct">60%</div>
+        </div>
+        <div class="app-row">
+          <div class="app-dot" style="background:var(--red);"></div>
+          <div class="app-name">Página emergencias</div>
+          <div class="app-bar"><div class="app-fill" data-fill="85" style="background:var(--red);"></div></div>
+          <div class="app-pct">85%</div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:12px;">
+      <div class="card">
+        <div class="section-label" style="margin-bottom:10px;">Capacidad del equipo</div>
+        <div class="grid-2" style="gap:8px;">
+          <div class="team-badge"><div class="team-avatar">MM</div><div><div class="team-name">Mobile</div><div class="team-role">React Native / Expo</div></div></div>
+          <div class="team-badge"><div class="team-avatar">WB</div><div><div class="team-name">Web</div><div class="team-role">Next.js / Prisma</div></div></div>
+          <div class="team-badge"><div class="team-avatar">AI</div><div><div class="team-name">IA & Backend</div><div class="team-role">Node.js / OpenAI</div></div></div>
+          <div class="team-badge"><div class="team-avatar">WO</div><div><div class="team-name">Watch</div><div class="team-role">Kotlin / Wear OS</div></div></div>
+        </div>
+      </div>
+      <div class="card card-blue">
+        <h3 style="color:var(--blue); margin-bottom:7px;">Decisión de arquitectura clave</h3>
+        <p>Una única base de datos compartida entre todas las aplicaciones garantiza que la información del usuario sea siempre la misma, sin importar desde dónde se consulte. Firebase se usa para datos en tiempo real y notificaciones.</p>
+      </div>
+      <div class="card card-lavender">
+        <h3 style="margin-bottom:7px;">Paralelismo entre sprints</h3>
+        <p>Cada sistema avanzó en su propio carril, con puntos de integración definidos al cierre de cada sprint. Los bloqueos de integración fueron el principal riesgo gestionado durante el ciclo.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SLIDE 7 — TIMELINE ══ -->
+<div class="slide" data-slide="7">
+  <div class="slide-num">07 / 14</div>
+  <div class="overline">Cronología</div>
+  <h2>Evolución Sprint a Sprint</h2>
+  <div class="divider"></div>
+
+  <div class="grid-2 mt-6" style="gap:32px;">
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot done"></div>
+        <div class="tl-sprint">Sprint 1 · Abril 2026</div>
+        <div class="tl-title">Fundaciones del ecosistema</div>
+        <div class="tl-desc">Configuración de repositorios, estructura de base de datos, autenticación y primera versión del servidor publicada en la nube.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot done"></div>
+        <div class="tl-sprint">Sprint 2 · Abril 2026</div>
+        <div class="tl-title">Brazalete activo: NFC y QR</div>
+        <div class="tl-desc">El brazalete puede escanearse con NFC y QR. La página de emergencias consume datos reales del perfil médico del usuario por primera vez.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot done"></div>
+        <div class="tl-sprint">Sprint 3 · Mayo 2026</div>
+        <div class="tl-title">IA con memoria médica + Reloj conectado</div>
+        <div class="tl-desc">El asistente IA lee el historial del usuario antes de responder. El reloj comienza a enviar el ritmo cardíaco real a la nube.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot done warn"></div>
+        <div class="tl-sprint">Sprint 4 · Mayo–Jun 2026</div>
+        <div class="tl-title">Pagos + Tienda + Documentos médicos</div>
+        <div class="tl-desc">Se activan los pagos en línea, la tienda de productos y la lectura de documentos médicos. ⚠️ Bloqueo en configuración del proveedor de pagos en producción.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot done"></div>
+        <div class="tl-sprint">Sprint 5 · Junio 2026</div>
+        <div class="tl-title">Integración completa + Cierre</div>
+        <div class="tl-desc">Protocolos de emergencias completos, flujo de notificaciones al teléfono y reloj funcionando, biometría y eliminación de barreras de acceso para la demo.</div>
+      </div>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:14px;">
+      <div class="card">
+        <div class="section-label" style="margin-bottom:12px;">Velocidad del equipo por sprint</div>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div class="pbar-wrap"><div class="pbar-label"><span>Sprint 1</span><span>Línea base</span></div><div class="pbar-track"><div class="pbar-fill pbar-blue" data-width="45"></div></div></div>
+          <div class="pbar-wrap"><div class="pbar-label"><span>Sprint 2</span><span>+20%</span></div><div class="pbar-track"><div class="pbar-fill pbar-blue" data-width="58"></div></div></div>
+          <div class="pbar-wrap"><div class="pbar-label"><span>Sprint 3</span><span>+15%</span></div><div class="pbar-track"><div class="pbar-fill pbar-purple" data-width="68"></div></div></div>
+          <div class="pbar-wrap"><div class="pbar-label"><span>Sprint 4</span><span>Bloqueo parcial</span></div><div class="pbar-track"><div class="pbar-fill pbar-amber" data-width="52"></div></div></div>
+          <div class="pbar-wrap"><div class="pbar-label"><span>Sprint 5</span><span>Recuperación</span></div><div class="pbar-track"><div class="pbar-fill pbar-teal" data-width="78"></div></div></div>
+        </div>
+      </div>
+      <div class="card card-mint">
+        <div class="section-label" style="color:#2BAD8F; margin-bottom:8px;">Hitos verificados en producción</div>
+        <ul style="display:flex; flex-direction:column; gap:6px;">
+          <li>Escaneo NFC en dispositivo Android físico</li>
+          <li>Primera respuesta de IA con medicamentos reales del usuario</li>
+          <li>Primer pago aprobado en producción</li>
+          <li>Notificación al reloj en menos de 2 segundos tras un escaneo</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SLIDE 8 — DIFICULTADES ══ -->
+<div class="slide" data-slide="8">
+  <div class="slide-num">08 / 14</div>
+  <div class="overline">Fricción técnica real</div>
+  <h2>Dificultades Enfrentadas</h2>
+  <div class="divider"></div>
+
+  <div class="grid-2 mt-6" style="gap:14px;">
+    <div class="card card-peach">
+      <span class="diff-tag" style="background:var(--surf-peach); color:#C07010;">Alta complejidad</span>
+      <div class="flex gap-3 items-center" style="margin-bottom:8px;">
+        <div class="icon-wrap" style="background:var(--surf-peach);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C07010" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <h3>Integración con múltiples servicios en la nube</h3>
+      </div>
+      <p>La página de emergencias necesitaba conectarse a dos cuentas de Firebase distintas al mismo tiempo: una para enviar notificaciones al reloj y otra para guardar el historial de alertas. Esto generó conflictos de configuración que no son evidentes hasta que se prueba en producción.</p>
+      <div style="margin-top:10px; font-size:12px; color:#C07010; font-weight:500;">→ Resuelto con inicialización separada para cada conexión</div>
+    </div>
+    <div class="card card-blue">
+      <span class="diff-tag" style="background:var(--surf-blue); color:var(--blue);">Alta complejidad</span>
+      <div class="flex gap-3 items-center" style="margin-bottom:8px;">
+        <div class="icon-wrap" style="background:var(--surf-blue);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.18h3a2 2 0 0 1 2 1.72c.13 1 .37 2 .72 2.94a2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l.76-.76a2 2 0 0 1 2.11-.45c.94.35 1.94.59 2.94.72a2 2 0 0 1 1.72 2z"/></svg></div>
+        <h3>Conectividad NFC entre dispositivos</h3>
+      </div>
+      <p>La tecnología NFC que permite escanear el brazalete tiene restricciones distintas según el fabricante del teléfono y el sistema operativo. Algunos dispositivos requieren configuraciones especiales que no están disponibles en entornos de prueba o simulación, lo que obligó a validar siempre en hardware físico.</p>
+      <div style="margin-top:10px; font-size:12px; color:var(--blue); font-weight:500;">→ Detección automática por plataforma, pruebas priorizadas en Android físico</div>
+    </div>
+    <div class="card card-purple">
+      <span class="diff-tag" style="background:var(--surf-purple); color:var(--purple);">Media complejidad</span>
+      <div class="flex gap-3 items-center" style="margin-bottom:8px;">
+        <div class="icon-wrap" style="background:var(--surf-purple);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+        <h3>Errores de compatibilidad en el proceso de construcción</h3>
+      </div>
+      <p>Las actualizaciones en las herramientas de desarrollo introdujeron incompatibilidades que impedían publicar la plataforma web. Los errores causaban fallos silenciosos durante el despliegue en Vercel, dificultando identificar la causa raíz.</p>
+      <div style="margin-top:10px; font-size:12px; color:var(--purple); font-weight:500;">→ Resuelto en 3 iteraciones de corrección sobre la rama principal</div>
+    </div>
+    <div class="card card-mint">
+      <span class="diff-tag" style="background:var(--surf-mint); color:#2BAD8F;">Media complejidad</span>
+      <div class="flex gap-3 items-center" style="margin-bottom:8px;">
+        <div class="icon-wrap" style="background:var(--surf-mint);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2BAD8F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+        <h3>Lectura automática de documentos médicos</h3>
+      </div>
+      <p>Extraer información de PDFs y fotos de resultados médicos con precisión es difícil: la tecnología de lectura comete errores con términos médicos especializados. Se añadió una capa de corrección con IA, pero el resultado requiere revisión del usuario antes de guardarse, para evitar datos incorrectos en el historial.</p>
+      <div style="margin-top:10px; font-size:12px; color:#2BAD8F; font-weight:500;">→ Revisión humana obligatoria antes de persistir en la base de datos</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SLIDE 9 — STOPPERS ══ -->
+<div class="slide" data-slide="9">
+  <div class="slide-num">09 / 14</div>
+  <div class="overline">Bloqueos reales</div>
+  <h2>Stoppers que Impactaron Velocidad</h2>
+  <div class="divider"></div>
+
+  <div class="grid-2 mt-6" style="gap:18px; align-items:start;">
+    <div style="display:flex; flex-direction:column; gap:12px;">
+      <div class="card card-red">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px;">
+          <h3 style="color:var(--red);">Plataforma web no publicaba</h3>
+          <span class="chip chip-red">Sprint 4</span>
+        </div>
+        <p>El módulo de Firebase generaba un error al intentar publicar la plataforma web en Vercel. El problema era la diferencia entre cómo funciona el servidor local durante desarrollo y cómo opera el entorno de producción en la nube.</p>
+        <div style="margin-top:10px; padding:8px 12px; background:rgba(255,89,109,.06); border-radius:var(--radius-xs); font-size:12px; color:var(--text-muted);">
+          <strong style="color:var(--text);">Resolución:</strong> Ajuste en la configuración de publicación para que el módulo se cargue en el entorno correcto
+        </div>
+      </div>
+      <div class="card card-red">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px;">
+          <h3 style="color:var(--red);">Los pagos no llegaban confirmados</h3>
+          <span class="chip chip-red">Sprint 4</span>
+        </div>
+        <p>MercadoPago necesita una dirección pública para notificar si un pago fue aprobado. En entorno local funcionó con herramientas de prueba; en producción, la notificación llegaba vacía por una diferencia en el formato de datos esperado.</p>
+        <div style="margin-top:10px; padding:8px 12px; background:rgba(255,89,109,.06); border-radius:var(--radius-xs); font-size:12px; color:var(--text-muted);">
+          <strong style="color:var(--text);">Resolución:</strong> Ajuste en la forma de leer el mensaje de confirmación que envía el proveedor
+        </div>
+      </div>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:12px;">
+      <div class="card card-peach">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px;">
+          <h3 style="color:#C07010;">El servidor tardaba en responder</h3>
+          <span class="chip chip-peach">Recurrente</span>
+        </div>
+        <p>El servidor del backend entra en modo de hibernación cuando no hay actividad. El primer usuario en abrir la app después de un período inactivo puede esperar hasta 60 segundos para que el servidor responda.</p>
+        <div style="margin-top:10px; padding:8px 12px; background:rgba(255,184,99,.08); border-radius:var(--radius-xs); font-size:12px; color:var(--text-muted);">
+          <strong style="color:var(--text);">Mitigación:</strong> Ping automático para mantenerlo activo + reintentos desde la app
+        </div>
+      </div>
+      <div class="card card-peach">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px;">
+          <h3 style="color:#C07010;">Sesiones de IA se cerraban solas</h3>
+          <span class="chip chip-peach">Sprint 3</span>
+        </div>
+        <p>El servicio que mantiene activas las conversaciones con el asistente IA perdía las sesiones en producción de forma silenciosa. El usuario podía seguir escribiendo sin saber que el contexto médico ya no estaba disponible.</p>
+        <div style="margin-top:10px; padding:8px 12px; background:rgba(255,184,99,.08); border-radius:var(--radius-xs); font-size:12px; color:var(--text-muted);">
+          <strong style="color:var(--text);">Resolución:</strong> Corrección en la configuración de conexión segura con el servicio de caché
+        </div>
+      </div>
+      <div class="exec-quote">
+        Los bloqueos más costosos no fueron de código — fueron de entorno: configuraciones de terceros que no se pueden controlar en el repositorio ni anticipar completamente en desarrollo local.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SLIDE 10 — RIESGOS ══ -->
+<div class="slide" data-slide="10">
+  <div class="slide-num">10 / 14</div>
+  <div class="overline">Gestión de riesgos</div>
+  <h2>Matriz de Riesgo del Proyecto</h2>
+  <div class="divider"></div>
+
+  <div class="grid-2 mt-6" style="gap:28px; align-items:start;">
+    <div>
+      <div style="font-size:11px; color:var(--text-muted); margin-bottom:8px; text-align:right; font-weight:500;">IMPACTO →</div>
+      <div class="risk-matrix">
+        <div class="rm-axis">Alta prob.</div>
+        <div class="rm-cell rm-med">Servidor hibernando</div>
+        <div class="rm-cell rm-high">Reloj sin datos reales</div>
+        <div class="rm-cell rm-crit">Caída de Firebase</div>
+        <div class="rm-axis">Media prob.</div>
+        <div class="rm-cell rm-low">Límite uso IA</div>
+        <div class="rm-cell rm-med">Pago sin confirmar</div>
+        <div class="rm-cell rm-high">Fuga datos médicos</div>
+        <div class="rm-axis">Baja prob.</div>
+        <div class="rm-cell rm-low">NFC en dispositivo nuevo</div>
+        <div class="rm-cell rm-low">Límite imágenes</div>
+        <div class="rm-cell rm-med">Incomp. actualización SO</div>
+        <div class="rm-empty"></div>
+        <div class="rm-cell rm-axis-h">Bajo impacto</div>
+        <div class="rm-cell rm-axis-h">Impacto medio</div>
+        <div class="rm-cell rm-axis-h">Alto impacto</div>
+      </div>
+      <div class="flex gap-3" style="margin-top:10px; flex-wrap:wrap;">
+        <span style="font-size:11px; display:flex; align-items:center; gap:5px; color:var(--text-muted);"><span style="width:10px;height:10px;background:var(--surf-mint);border-radius:2px;display:inline-block;"></span>Bajo</span>
+        <span style="font-size:11px; display:flex; align-items:center; gap:5px; color:var(--text-muted);"><span style="width:10px;height:10px;background:var(--surf-peach);border-radius:2px;display:inline-block;"></span>Medio</span>
+        <span style="font-size:11px; display:flex; align-items:center; gap:5px; color:var(--text-muted);"><span style="width:10px;height:10px;background:var(--surf-red);border-radius:2px;display:inline-block;"></span>Alto</span>
+        <span style="font-size:11px; display:flex; align-items:center; gap:5px; color:var(--text-muted);"><span style="width:10px;height:10px;background:#FFE5E8;border-radius:2px;display:inline-block;"></span>Crítico</span>
+      </div>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:12px;">
+      <div class="card card-red">
+        <h3 style="color:var(--red); margin-bottom:8px;">Riesgos críticos activos</h3>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <div class="pbar-wrap"><div class="pbar-label"><span>Disponibilidad del servicio de nube</span><span>Alto</span></div><div class="pbar-track"><div class="pbar-fill pbar-red" data-width="85"></div></div></div>
+          <div class="pbar-wrap"><div class="pbar-label"><span>Privacidad de datos médicos</span><span>Alto</span></div><div class="pbar-track"><div class="pbar-fill pbar-red" data-width="90"></div></div></div>
+        </div>
+      </div>
+      <div class="card card-peach">
+        <h3 style="color:#C07010; margin-bottom:8px;">Riesgos medios bajo control</h3>
+        <ul style="display:flex; flex-direction:column; gap:6px;">
+          <li>Confirmación de pagos — mitigado con reintentos y registros de auditoría</li>
+          <li>Servidor hibernando — mitigado con ping periódico automático</li>
+          <li>Límite de uso de la IA — mitigado con ventana de contexto acotada</li>
+        </ul>
+      </div>
+      <div class="card card-mint">
+        <h3 style="color:#2BAD8F; margin-bottom:8px;">Riesgos resueltos en este ciclo</h3>
+        <ul style="display:flex; flex-direction:column; gap:6px;">
+          <li>Firebase incompatible con la nube de publicación — resuelto en Sprint 4</li>
+          <li>NFC sin hardware real — validado con dispositivo físico en Sprint 2</li>
+          <li>Sesiones de IA perdidas — resuelto en Sprint 3</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SLIDE 11 — AVANCE FUNCIONAL ══ -->
+<div class="slide" data-slide="11">
+  <div class="slide-num">11 / 14</div>
+  <div class="overline">Estado actual de funcionalidades</div>
+  <h2>Avance Funcional por Área</h2>
+  <div class="divider"></div>
+
+  <div class="grid-2 mt-6" style="gap:18px;">
+    <div style="display:flex; flex-direction:column; gap:12px;">
+      <div class="card">
+        <div class="section-label" style="margin-bottom:10px;">Identidad médica digital</div>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <div class="pbar-wrap"><div class="pbar-label"><span>Perfil médico completo</span><span>90%</span></div><div class="pbar-track"><div class="pbar-fill pbar-teal" data-width="90"></div></div></div>
+          <div class="pbar-wrap"><div class="pbar-label"><span>Escaneo NFC del brazalete</span><span>80%</span></div><div class="pbar-track"><div class="pbar-fill pbar-blue" data-width="80"></div></div></div>
+          <div class="pbar-wrap"><div class="pbar-label"><span>Generación y lectura de QR</span><span>95%</span></div><div class="pbar-track"><div class="pbar-fill pbar-teal" data-width="95"></div></div></div>
+          <div class="pbar-wrap"><div class="pbar-label"><span>Página pública de emergencias</span><span>85%</span></div><div class="pbar-track"><div class="pbar-fill pbar-blue" data-width="85"></div></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="section-label" style="margin-bottom:10px;">Asistente de IA</div>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <div class="pbar-wrap"><div class="pbar-label"><span>Chat con historial médico</span><span>80%</span></div><div class="pbar-track"><div class="pbar-fill pbar-purple" data-width="80"></div></div></div>
+          <div class="pbar-wrap"><div class="pbar-label"><span>Lectura de documentos médicos</span><span>70%</span></div><div class="pbar-track"><div class="pbar-fill pbar-purple" data-width="70"></div></div></div>
+          <div class="pbar-wrap"><div class="pbar-label"><span>Detección de emergencias</span><span>75%</span></div><div class="pbar-track"><div class="pbar-fill pbar-amber" data-width="75"></div></div></div>
+          <div class="pbar-wrap"><div class="pbar-label"><span>Voz a texto (consultas por voz)</span><span>65%</span></div><div class="pbar-track"><div class="pbar-fill pbar-blue" data-width="65"></div></div></div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:12px;">
+      <div class="card">
+        <div class="section-label" style="margin-bottom:10px;">Monitoreo en tiempo real</div>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <div class="pbar-wrap"><div class="pbar-label"><span>Signos vitales desde el reloj</span><span>85%</span></div><div class="pbar-track"><div class="pbar-fill pbar-teal" data-width="85"></div></div></div>
+          <div class="pbar-wrap"><div class="pbar-label"><span>Alertas automáticas por umbral</span><span>60%</span></div><div class="pbar-track"><div class="pbar-fill pbar-amber" data-width="60"></div></div></div>
+          <div class="pbar-wrap"><div class="pbar-label"><span>Pantalla de emergencia en el reloj</span><span>70%</span></div><div class="pbar-track"><div class="pbar-fill pbar-blue" data-width="70"></div></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="section-label" style="margin-bottom:10px;">Comercialización</div>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <div class="pbar-wrap"><div class="pbar-label"><span>Tienda de productos</span><span>80%</span></div><div class="pbar-track"><div class="pbar-fill pbar-blue" data-width="80"></div></div></div>
+          <div class="pbar-wrap"><div class="pbar-label"><span>Pagos en línea</span><span>85%</span></div><div class="pbar-track"><div class="pbar-fill pbar-teal" data-width="85"></div></div></div>
+          <div class="pbar-wrap"><div class="pbar-label"><span>Gestión de suscripciones</span><span>75%</span></div><div class="pbar-track"><div class="pbar-fill pbar-purple" data-width="75"></div></div></div>
+        </div>
+      </div>
+      <div class="card card-mint">
+        <div class="section-label" style="color:#2BAD8F; margin-bottom:8px;">Hitos verificados en producción</div>
+        <ul style="display:flex; flex-direction:column; gap:5px;">
+          <li>Escaneo NFC → página de emergencias en menos de 2 segundos</li>
+          <li>Pago aprobado → suscripción activa de forma automática</li>
+          <li>IA responde con la dosis real del medicamento del usuario</li>
+          <li>Reloj envía pulso cardíaco a la nube cada 3 segundos</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SLIDE 12 — LOGROS ══ -->
+<div class="slide" data-slide="12">
+  <div class="slide-num">12 / 14</div>
+  <div class="overline">Resultados concretos</div>
+  <h2>Logros de la Primera Entrega</h2>
+  <div class="divider"></div>
+
+  <div class="grid-3 mt-6" style="gap:12px;">
+    <div class="card card-blue" style="padding:20px;">
+      <div class="icon-wrap" style="background:rgba(55,134,239,.15); margin-bottom:12px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div>
+      <h3 style="color:var(--blue); margin-bottom:6px;">Integración extremo a extremo</h3>
+      <p>El flujo completo — escanear el brazalete, notificar al teléfono y al reloj — opera en producción. Cinco sistemas se comunican en tiempo real.</p>
+    </div>
+    <div class="card card-purple" style="padding:20px;">
+      <div class="icon-wrap" style="background:rgba(150,125,245,.15); margin-bottom:12px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
+      <h3 style="color:var(--purple); margin-bottom:6px;">IA médica personalizada</h3>
+      <p>El asistente conoce las alergias, medicamentos y signos vitales del usuario antes de responder. Detecta emergencias y genera resúmenes clínicos.</p>
+    </div>
+    <div class="card card-peach" style="padding:20px;">
+      <div class="icon-wrap" style="background:rgba(255,184,99,.15); margin-bottom:12px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+      <h3 style="color:#C07010; margin-bottom:6px;">Reloj con datos reales</h3>
+      <p>El reloj inteligente lee el ritmo cardíaco real del usuario y lo sube a la nube cada 3 segundos. Desde el reloj se puede activar una alerta de emergencia directamente.</p>
+    </div>
+    <div class="card card-mint" style="padding:20px;">
+      <div class="icon-wrap" style="background:rgba(142,217,196,.2); margin-bottom:12px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2BAD8F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
+      <h3 style="color:#2BAD8F; margin-bottom:6px;">Pagos en operación</h3>
+      <p>Tienda funcional con imágenes del brazalete, pagos reales y activación automática de la suscripción al aprobarse el pago, sin intervención manual.</p>
+    </div>
+    <div class="card card-red" style="padding:20px;">
+      <div class="icon-wrap" style="background:rgba(255,89,109,.12); margin-bottom:12px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+      <h3 style="color:var(--red); margin-bottom:6px;">9 protocolos de emergencia</h3>
+      <p>RCP, atragantamiento, quemaduras, fracturas, convulsiones, anafilaxia, ACV, parto de emergencia e hipoglucemia — con guías paso a paso y temporizadores.</p>
+    </div>
+    <div class="card card-lavender" style="padding:20px;">
+      <div class="icon-wrap" style="background:rgba(150,125,245,.1); margin-bottom:12px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+      <h3 style="margin-bottom:6px;">Lectura de documentos médicos</h3>
+      <p>El usuario sube un PDF de resultados clínicos y el sistema extrae, corrige y organiza la información para su revisión antes de guardarla en el historial.</p>
+    </div>
+  </div>
+
+  <div class="exec-quote mt-5">
+    En 5 sprints se construyó un ecosistema de salud digital con 5 capas integradas, IA con memoria médica real y pagos en producción. El resultado supera un MVP convencional.
+  </div>
+</div>
+
+<!-- ══ SLIDE 13 — APRENDIZAJES ══ -->
+<div class="slide" data-slide="13">
+  <div class="slide-num">13 / 14</div>
+  <div class="overline">Retrospectiva técnica y de proceso</div>
+  <h2>Aprendizajes del Ciclo</h2>
+  <div class="divider"></div>
+
+  <div class="grid-2 mt-6" style="gap:20px;">
+    <div style="display:flex; flex-direction:column; gap:10px;">
+      <div class="section-label">Aprendizajes técnicos</div>
+      <div class="insight">
+        <div class="insight-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+        <div class="insight-text"><strong>Los entornos cloud son parte del trabajo.</strong> Configurar Firebase, MercadoPago y los servidores correctamente toma tanto tiempo como escribir el código. Debe planificarse dentro del sprint, no dejarse para el final.</div>
+      </div>
+      <div class="insight">
+        <div class="insight-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
+        <div class="insight-text"><strong>La IA cambia de naturaleza con contexto real.</strong> Sin acceso al historial médico del usuario, el chat es un asistente genérico. Con él, el asistente actúa como alguien que conoce al paciente.</div>
+      </div>
+      <div class="insight">
+        <div class="insight-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2BAD8F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+        <div class="insight-text"><strong>Una base de datos compartida fue la decisión correcta.</strong> Mantener una sola fuente de verdad para todos los sistemas evita inconsistencias y facilita el mantenimiento a largo plazo.</div>
+      </div>
+      <div class="insight">
+        <div class="insight-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+        <div class="insight-text"><strong>El hardware real es irremplazable.</strong> El NFC y los sensores del reloj no se pueden simular completamente. Probar en dispositivo físico debe ser parte de la definición de "listo" para cualquier tarea relacionada.</div>
+      </div>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:10px;">
+      <div class="section-label">Aprendizajes de proceso</div>
+      <div class="insight">
+        <div class="insight-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+        <div class="insight-text"><strong>Las estimaciones mejoran con el tiempo.</strong> El equipo aprendió a estimar mejor de sprint en sprint, conforme todos internalizaron la arquitectura del sistema y sus interdependencias.</div>
+      </div>
+      <div class="insight">
+        <div class="insight-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+        <div class="insight-text"><strong>Los bloqueos se deben escalar el mismo día.</strong> La configuración del webhook y Firebase en producción debió reportarse al Scrum Master el mismo día que se detectó, no en la retrospectiva.</div>
+      </div>
+      <div class="insight">
+        <div class="insight-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></div>
+        <div class="insight-text"><strong>Las integraciones necesitan su propio espacio.</strong> Conectar los sistemas entre sí requiere al menos un sprint dedicado. No puede ser una actividad de cierre dejada para los últimos días.</div>
+      </div>
+      <div class="insight">
+        <div class="insight-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2BAD8F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+        <div class="insight-text"><strong>Las convenciones de trabajo pagan dividendos.</strong> Un historial de cambios limpio y organizado permitió rastrear regresiones rápidamente y preparar esta evidencia sin esfuerzo adicional.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SLIDE 14 — CIERRE EJECUTIVO ══ -->
+<div class="slide" data-slide="14">
+  <div class="cover-blob" style="width:440px;height:440px;background:var(--blue);top:-80px;right:-80px;"></div>
+  <div class="cover-blob" style="width:300px;height:300px;background:var(--purple);bottom:80px;left:200px;"></div>
+  <div class="slide-num">14 / 14</div>
+
+  <div style="position:relative;">
+    <div class="overline">Cierre ejecutivo · Primera entrega</div>
+    <h2 style="max-width:580px;">HORUS está listo para la siguiente fase.</h2>
+    <div class="divider"></div>
+
+    <div class="grid-3 mt-6" style="gap:14px;">
+      <div class="card pillar card-blue">
+        <div class="pillar-num" style="color:var(--blue);">5</div>
+        <div class="pillar-title">Sistemas integrados</div>
+        <div class="pillar-desc">App móvil, web, IA, reloj y emergencias operando como un ecosistema unificado con datos compartidos en tiempo real.</div>
+      </div>
+      <div class="card pillar card-purple">
+        <div class="pillar-num" style="color:var(--purple);">113</div>
+        <div class="pillar-title">Tareas gestionadas</div>
+        <div class="pillar-desc">5 sprints con estimaciones, ceremonias completas, convenciones de código y revisión entre pares en todos los repositorios.</div>
+      </div>
+      <div class="card pillar card-mint">
+        <div class="pillar-num" style="color:#2BAD8F;">0</div>
+        <div class="pillar-title">Bloqueos abiertos</div>
+        <div class="pillar-desc">Todos los bloqueos críticos del ciclo fueron resueltos antes del cierre del Sprint 5. La deuda pendiente es gestionable.</div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="gap:14px; margin-top:14px;">
+      <div class="card card-blue">
+        <h3 style="color:var(--blue); margin-bottom:10px;">Próximos pasos recomendados</h3>
+        <ul style="display:flex; flex-direction:column; gap:7px;">
+          <li>Cifrado de datos médicos sensibles en tránsito y en reposo</li>
+          <li>Migrar el servidor a un plan que no hiberne (eliminar cold starts)</li>
+          <li>Completar la integración NFC en el mayor número de dispositivos posible</li>
+          <li>Activar alertas automáticas por umbrales de signos vitales en el reloj</li>
+          <li>Ampliar la base de conocimiento de la IA con protocolos clínicos adicionales</li>
+        </ul>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <div class="exec-quote">
+          El equipo Moana entregó en 5 sprints lo que inicialmente parecía requerir el doble. El ecosistema HORUS no es un prototipo — es un producto funcional con usuarios reales como objetivo inmediato.
+        </div>
+        <div class="card" style="text-align:center; padding:20px;">
+          <div style="font-size:11px; color:var(--text-muted); letter-spacing:2px; margin-bottom:6px; font-family:'Space Grotesk',sans-serif; font-weight:600;">CÉLULA MOANA · 2026</div>
+          <div style="font-size:22px; font-weight:800; font-family:'Space Grotesk',sans-serif;" class="grad-text">HORUS Braslet</div>
+          <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">Primera Entrega Scrum — Evidencia Formal</div>
+          <div class="flex" style="justify-content:center; gap:8px; margin-top:12px; flex-wrap:wrap;">
+            <span class="chip chip-blue">Abr–Jun 2026</span>
+            <span class="chip chip-mint">5 Sprints completados</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /slides -->
+
+<!-- ── NAVIGATION ── -->
+<div id="nav">
+  <button onclick="changeSlide(-1)" title="Anterior (←)">‹</button>
+  <span id="slide-counter">01 / 14</span>
+  <button onclick="changeSlide(1)" title="Siguiente (→)">›</button>
+  <button id="theme-btn" onclick="toggleTheme()" title="Cambiar modo">
+    <svg id="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    <svg id="icon-sun"  width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+  </button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
