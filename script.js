@@ -1,4 +1,4 @@
-const TOTAL = 14;
+const TOTAL = 10;
 let current = 1;
 let isAnimating = false;
 
@@ -7,7 +7,6 @@ function updateUI() {
   const pct = ((current - 1) / (TOTAL - 1)) * 100;
   document.getElementById('progress-bar').style.width = pct + '%';
   const counter = String(current).padStart(2,'0') + ' / ' + String(TOTAL).padStart(2,'0');
-  document.getElementById('slide-counter').textContent = counter;
   document.getElementById('slide-num-badge').textContent = counter;
 
   const activeSlide = document.querySelector('.slide.active');
